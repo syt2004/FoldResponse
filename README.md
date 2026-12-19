@@ -1,5 +1,5 @@
 <h1 align="center">FoldResponse</h1>
-<p align="center"><strong>Learning to fold paper with two dexterous hands in simulation</strong></p>
+<p align="center"><strong>Learning dexterous origami from paper responses to hand actions</strong></p>
 
 <p align="center">
   <a href="https://huggingface.co/datasets/syt2004/FoldResponse"><img src="media/badges/dataset.svg" alt="Hugging Face · 69 demonstrations"></a>
@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://github.com/syt2004/FoldResponse/raw/main/media/foldresponse.mp4"><strong>Watch video</strong></a> &nbsp;·&nbsp;
   <a href="media/foldresponse-original.mp4">Original MP4</a> &nbsp;·&nbsp;
+  <a href="#2-foldresponse-method">Method</a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#run-a-closed-loop-demo">Run the demo</a> &nbsp;·&nbsp;
   <a href="#compare-checkpoints">Compare checkpoints</a>
@@ -35,7 +36,17 @@ Both images are final frames from single closed-loop runs with the **same 25,000
 > [!NOTE]
 > The demo uses **kinematically assisted simulation**. The executor handles geometric pinch constraints, helps move the paper with the wrists and advances through a supplied fold sequence. These results do not establish unassisted contact performance or real-world transfer.
 
-## 2. From simulated demonstrations to a shared policy
+## 2. FoldResponse method
+
+Two grasps can look similar while only one will lift a flap. **FoldResponse learns which states behave alike when the hands try the same actions.** We use this information twice. A learned response encoder conditions the policy, and short corrections verified in simulation provide extra training targets. [Diffusion Policy](https://github.com/real-stanford/diffusion_policy) supplies the temporal U-Net that predicts actions.
+
+| Stage | Learned or measured signal | What reaches deployment |
+| --- | --- | --- |
+| [Action-conditioned world model](fold_env/material_response.py) | How paper points move and whether each hand stays in contact | A 64-dimensional state encoder |
+| [Cross-design metric learning](fold_env/response_training.py) | Which states produce similar responses across designs | The fine-tuned encoder and its projection |
+| [Verified correction distillation](fold_env/response_selection.py) | Which short changes to a policy proposal improve the simulated outcome | The updated policy weights |
+| [Closed-loop control](fold_env/shared_diffusion.py) | How to move both wrists and fingers given the goal, history and response features | One shared policy for all designs |
+
 
 ### Building the dataset
 
@@ -51,22 +62,45 @@ The **69 trajectories** contain **3,387,768 transitions**. Some trajectories sta
 
 The four held-out designs have been used for development or evaluation. Their geometric goals specify the sequence, so the transfer test measures execution given a plan.
 
-### Learning how paper responds
+### Pretrain the response model
 
-What happens if the fingers open now, or if the hand waits before grasping? We simulated seven short action alternatives at each of 100 training states. A response model learns to predict paper motion and contact from the resulting 700 branches. A metric loss brings together states that react similarly to the same actions, even across designs. We reserve 23 more states for diagnostics and check whether changing the action changes predictive performance.
+We branch from **100 training states** in assisted simulation. From each state we run the same seven alternatives for six waypoints each. These include holding still, following the reference, closing early, opening, shifting, lifting and delaying. This gives 700 training branches. We reserve another 23 states (161 branches) for diagnostics.
 
-### Training the shared policy
+The [world model](scripts/train_response_world.py) encodes the paper, current fold goal and recent hand commands and grasps. A GRU processes each candidate command sequence and predicts paper point displacements, uncertainty and hand contact. Training compares both absolute motion and the **change relative to holding still**. A triplet loss brings states from different designs closer when their measured responses agree.
 
-We use imitation learning with the temporal U-Net from [Diffusion Policy](https://github.com/real-stanford/diffusion_policy). The policy conditions on the response representation and five observations sampled from the last two seconds. It predicts 64 future bimanual targets in the current goal frame at 10 Hz. During execution the controller uses a short portion of a prediction, observes the result and replans. The policy receives neither a task ID nor a reference hand trajectory at inference.
+On the 23 diagnostic states, moving-panel prediction error was **0.91 mm** with the correct action pairing and **1.89 mm** after shuffling non-hold predictions across actions. This measures the predictor's sensitivity to the action. It does not measure folding success.
 
-| Stage | Cumulative steps | Training signal |
-| --- | ---: | --- |
-| Response pretraining | 1,200, separate model | Motion, contact and cross-design response similarity |
-| Shared policy | 6,000 | Demonstration actions and response features |
-| Harder comparisons | 12,000 | Similar poses with different responses |
-| Correction distillation | 100,000 | Demonstrations plus 16 verified recovery clips |
+### Train one response-conditioned policy
 
-The first policy stage starts from scratch with the pretrained response encoder. Each later stage resumes the previous policy checkpoint.
+The [training script](scripts/train_fold_response_100k.py) starts a new policy and optimizer. Only the pretrained material encoder transfers from the world model. Each subsequent stage continues from the preceding policy checkpoint.
+
+| Policy updates | What changes |
+| --- | --- |
+| [1–6,000](configs/fold_response_v1.json) | Learn from demonstrations. Freeze the response encoder for 1,500 updates, then fine-tune it at 5% of the policy learning rate while retaining the cross-design triplet loss. |
+| [6,001–12,000](configs/fold_response_hard_v1.json) | Choose harder negatives. Find similar hand poses where the same interventions produced different paper motion or contact. |
+| [12,001–100,000](configs/fold_response_policy_distill_v1.json) | Retain the previous objectives and add imitation of 16 verified correction prefixes from six training designs. Mask every command beyond the verified interval. |
+
+**How we obtained the corrections.** Starting with proposals from the 12k policy, we varied timing, grip and wrist motion. The response model helped rank candidates. Simulation checked the selected commands against the original proposals. Only valid improvements on training designs entered the correction set. The download includes these examples so retraining can reuse them.
+
+### Execute with the learned response features
+
+At each decision the encoder maps the current observations to a 64-dimensional vector. A learned projection maps it into the 256-dimensional policy condition. The controller also uses geometric fold progress and recent command motion.
+
+```text
+Paper, goal, hand history ──► Response encoder ──► 0.5 × projection ──┐
+                                                                     ├─► Sum ──► Temporal U-Net
+Observations, fold progress, recent commands ──► Base condition ───────┘
+```
+
+The policy uses five observations from the past two seconds and generates 64 bimanual targets at 10 Hz in the current goal frame. The controller executes a short prefix, observes the new state and replans. **The response encoder remains active at inference.** The GRU predictor, candidate ranking and correction labels are used only during training and data preparation. Execution requires the geometric goal sequence but no task ID or reference hand trajectory.
+
+
+<details>
+<summary>Does the response branch change the predicted actions?</summary>
+
+We replayed 23 diagnostic states with identical observations and diffusion noise (seed 58171), then disabled only the response projection. Predictions changed on all 23 states for both checkpoints. Across both wrists and the first four targets, the mean position difference was **3.67 mm at 25k** and **3.12 mm at 100k**. This checks sensitivity. Measuring a gain in task success would require a separate baseline and closed-loop evaluation. The [policy audit](scripts/audit_response_policy.py) also compares enabled, disabled and shuffled response features on demonstration windows.
+
+</details>
 
 ## 3. Install, download and reproduce
 
