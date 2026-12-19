@@ -11,6 +11,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'syt2004/FoldResponse'
+REVISION = '4696817489ed8f0dab0bd9fe76566daa4802539a'
 
 
 def digest(p):
@@ -72,7 +73,7 @@ def fetch(key, info, source):
             for attempt in range(5):
                 try:
                     f = Path(hf_hub_download(REPO, key, repo_type='dataset',
-                             revision=info.get('revision', 'main'), local_dir=ROOT / '.cache' / 'download'))
+                             revision=REVISION, local_dir=ROOT / '.cache' / 'download'))
                     break
                 except Exception:
                     if attempt == 4:

@@ -1,20 +1,47 @@
-# FoldResponse
+<h1 align="center">FoldResponse</h1>
+<p align="center"><strong>Learning to fold paper with two dexterous hands in simulation</strong></p>
 
-[![Two simulated dexterous hands folding a pink sheet of paper. Click to watch the video.](media/preview.gif)](https://github.com/syt2004/FoldResponse/raw/main/media/foldresponse.mp4)
+<p align="center">
+  <a href="https://huggingface.co/datasets/syt2004/FoldResponse"><img src="media/badges/dataset.svg" alt="Hugging Face · 69 demonstrations"></a>
+  <a href="https://huggingface.co/datasets/syt2004/FoldResponse/tree/main/outputs/fold_response_100k/policy"><img src="media/badges/models.svg" alt="Hugging Face · 5 policy checkpoints"></a>
+  <a href="#train-from-the-released-data"><img src="media/badges/training.svg" alt="PyTorch training instructions"></a>
+</p>
 
-[Watch the MP4](https://github.com/syt2004/FoldResponse/raw/main/media/foldresponse.mp4) · [Original video](media/foldresponse-original.mp4) · [Dataset and checkpoints](https://huggingface.co/datasets/syt2004/FoldResponse)
+<p align="center">
+  <a href="https://github.com/syt2004/FoldResponse/raw/main/media/foldresponse.mp4"><img src="media/preview.gif" width="720" alt="Two simulated dexterous hands folding a pink sheet of paper"></a>
+</p>
 
-## 1. What does it take to fold paper with two hands?
+<p align="center">
+  <a href="https://github.com/syt2004/FoldResponse/raw/main/media/foldresponse.mp4"><strong>Watch video</strong></a> &nbsp;·&nbsp;
+  <a href="media/foldresponse-original.mp4">Original MP4</a> &nbsp;·&nbsp;
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#run-a-closed-loop-demo">Run the demo</a> &nbsp;·&nbsp;
+  <a href="#compare-checkpoints">Compare checkpoints</a>
+</p>
 
-An origami diagram specifies where a crease should go. A robot must also decide how to approach the sheet, close its fingers, move a captured panel, release it and reposition both hands for the next fold. FoldResponse studies that execution problem in simulation.
+## 1. Folding paper with two hands
 
-We built a dataset of two simulated **Sharpa Wave 01** hands folding paper, then trained one policy across **23 designs**. At each decision, the policy receives observations of the hands and paper together with the current geometric goal. It predicts motion for both wrists and fingers. The executor measures the new state before asking for more commands.
+A crease tells a robot **where to fold**. How should it grasp the paper, move a flap, let go and reach for the next fold? FoldResponse studies how a single policy can learn these decisions across **23 origami designs**.
 
-The video illustrates the task. The reproducible demo below starts from a flat sheet and runs the learned policy in a **kinematically assisted simulator**. Its geometric pinch model, wrist-driven folding aids and simplified paper response make rollouts faster. The demo does not establish success under unassisted contact dynamics or on real hardware.
+Two simulated Sharpa Wave 01 hands start with a flat sheet. Given the current fold goal and recent observations of the hands and paper, the policy predicts wrist and finger motion. The controller executes a short sequence, observes how the paper moved and asks for a new prediction.
 
-## 2. From physical demonstrations to a shared policy
+| Yacht · Training design | Heart · Held-out design |
+| :---: | :---: |
+| ![Final yacht from the 25k checkpoint](media/yacht.png) | ![Final heart from the same checkpoint](media/heart.png) |
+| **4/4** operations · 10,310 simulation ticks | **14/14** operations · 39,921 simulation ticks |
 
-**Demonstrations.** We converted tutorial keyframes from [PurelandFold](https://huggingface.co/datasets/mayaweiz/PurelandFold) into material-space goals, crease segments and paper meshes. We then simulated bimanual executions with libuipc, using a supported, pre-scored sheet and two floating hands without arm constraints. We recorded observations, actions, next observations and operation boundaries. Some trajectories share a successful prefix and diverge later. Some redundant fold–unfold cycles were omitted on the pre-scored sheet. The manifest records these choices. Reproduction starts from the released trajectories. The demonstration collection controller is excluded.
+Both images are final frames from single closed-loop runs with the **same 25,000-step checkpoint** and the default initial conditions. The counts show progress within each run. They do not estimate success rates.
+
+> [!NOTE]
+> The demo uses **kinematically assisted simulation**. The executor handles geometric pinch constraints, helps move the paper with the wrists and advances through a supplied fold sequence. These results do not establish unassisted contact performance or real-world transfer.
+
+## 2. From simulated demonstrations to a shared policy
+
+### Building the dataset
+
+We converted [PurelandFold](https://huggingface.co/datasets/mayaweiz/PurelandFold) tutorial keyframes into goals in paper coordinates, crease segments and meshes. With libuipc we simulated two floating hands manipulating a supported, pre-scored sheet without arm constraints. We recorded observations, actions, next observations and operation boundaries.
+
+The **69 trajectories** contain **3,387,768 transitions**. Some trajectories start from a shared successful sequence and branch later. We also omitted redundant fold–unfold cycles on the pre-scored sheet where the paper returned to its starting shape. The manifest records these choices. Reproduction starts from the released trajectories. The collection controller is excluded.
 
 | Split | Contents | What it tests |
 | --- | --- | --- |
@@ -22,11 +49,15 @@ The video illustrates the task. The reproducible demo below starts from a flat s
 | Validation | 3 trajectories of bird, car and tulip | New trajectories of known designs |
 | Held-out designs | Heart, cup, rocket and penguin, with goal assets only | Transfer to designs without robot demonstrations |
 
-The 69 trajectories contain **3,387,768 native transitions**. They are not 69 independent designs. The four held-out designs have been used for development or evaluation. The supplied goals specify the folding sequence, so this is not a test of discovering a plan from an image.
+The four held-out designs have been used for development or evaluation. Their geometric goals specify the sequence, so the transfer test measures execution given a plan.
 
-**Response learning.** For selected training states we simulated seven short action alternatives, including opening the hand, delaying a grasp and lifting. The response model predicts paper motion and contact. An auxiliary metric loss brings states with similar action responses closer together. Encoder pretraining uses 100 training anchors with 700 branches. Another 23 anchors are reserved for response diagnostics. The training script checks whether changing the action changes predictive performance.
+### Learning how paper responds
 
-**Policy learning.** We use imitation learning with the temporal U-Net from [Diffusion Policy](https://github.com/real-stanford/diffusion_policy). The policy conditions on the response representation and five observations sampled from the last two seconds. It predicts 64 future bimanual targets in the current goal frame at 10 Hz. During execution the controller uses a short portion of a prediction, observes the result and replans. The policy receives neither a task ID nor a reference hand trajectory at inference.
+What happens if the fingers open now, or if the hand waits before grasping? We simulated seven short action alternatives at each of 100 training states. A response model learns to predict paper motion and contact from the resulting 700 branches. A metric loss brings together states that react similarly to the same actions, even across designs. We reserve 23 more states for diagnostics and check whether changing the action changes predictive performance.
+
+### Training the shared policy
+
+We use imitation learning with the temporal U-Net from [Diffusion Policy](https://github.com/real-stanford/diffusion_policy). The policy conditions on the response representation and five observations sampled from the last two seconds. It predicts 64 future bimanual targets in the current goal frame at 10 Hz. During execution the controller uses a short portion of a prediction, observes the result and replans. The policy receives neither a task ID nor a reference hand trajectory at inference.
 
 | Stage | Cumulative steps | Training signal |
 | --- | ---: | --- |
@@ -35,15 +66,21 @@ The 69 trajectories contain **3,387,768 native transitions**. They are not 69 in
 | Harder comparisons | 12,000 | Similar poses with different responses |
 | Correction distillation | 100,000 | Demonstrations plus 16 verified recovery clips |
 
-The three policy stages continue from the preceding checkpoint. The executor supplies geometric constraints and advances the goal when its completion conditions are met. Report assisted completion separately from offline validation loss.
+The first policy stage starts from scratch with the pretrained response encoder. Each later stage resumes the previous policy checkpoint.
 
 ## 3. Install, download and reproduce
 
-Use Linux x86-64, Python 3.11, a CUDA-capable NVIDIA GPU, a driver compatible with the CUDA 12.1 PyTorch wheel, Git and Bash. The reference hardware is an A100 with 40 GB of memory. Headless rendering also needs EGL and FFmpeg. Run commands from the repository root. The examples select GPU 0. The downloader verifies each artifact before use. Only load PyTorch checkpoints from sources you trust.
+| Choose a workflow | Download | What you get |
+| --- | ---: | --- |
+| [Run the demo](#run-a-closed-loop-demo) | 234 MB | Scene assets and the 25k policy |
+| [Train from scratch](#train-from-the-released-data) | 97.2 GB | Demonstrations, response probes, correction clips and scene assets |
+| [Compare checkpoints](#compare-checkpoints) | 692 MB | Scene assets and the 14k, 25k and 90k policies |
+
+**Requirements** · Linux x86-64, Python 3.11, Git, Bash and an NVIDIA driver compatible with the CUDA 12.1 PyTorch wheel. We tested on an A100 with 40 GB of memory. Headless rendering requires EGL and FFmpeg. The examples use GPU 0. Only load checkpoints from sources you trust.
 
 ### Install
 
-On Ubuntu, install the system tools if needed. Use an existing installation of [uv](https://docs.astral.sh/uv/) or install it with pip.
+On Ubuntu, install the system tools if needed. If [uv](https://docs.astral.sh/uv/) is already on your PATH, skip the three lines that create and activate the installer environment.
 
 ```bash
 sudo apt-get update
@@ -61,7 +98,7 @@ The installer creates `.venv-learn` for training and policy execution and `.venv
 
 ### Run a closed-loop demo
 
-The demo downloads about 234 MB of scene assets and the 25,000-step checkpoint. It runs without the 97 GB training set. No Hugging Face login is required for public files.
+Run these commands from the repository root. The demo needs neither a Hugging Face login nor the training dataset.
 
 ```bash
 unset FOLD_RUN_DIR
@@ -73,13 +110,13 @@ cat "$CASE/result.json"
 CUDA_VISIBLE_DEVICES=0 $P scripts/render_policy_artifacts.py "$CASE/rollout" --fps 10
 ```
 
-Inspect `complete`, `failure` and `operations` in the JSON. For the reference yacht run, the target is four completed operations. Open `rollout/final_top.png` and `rollout/replay.mp4` to inspect the result. A completed command alone does not mean the paper reached the goal. To run the held-out heart, replace `--works yacht` with `--works heart` and use `heart_nominal` in the output path.
+For the yacht, check for `"complete": true`, `"failure": null` and `"operations": 4` in `result.json`. Open `rollout/final_top.png` and `rollout/replay.mp4` to inspect the outcome. To run the held-out heart, replace `--works yacht` with `--works heart` and use `heart_nominal` in the output path.
 
 ### Train from the released data
 
-> The full dataset is being uploaded. Wait for all 69 shards before running the training download.
+The downloader pins [a verified Hugging Face revision](https://huggingface.co/datasets/syt2004/FoldResponse/tree/4696817489ed8f0dab0bd9fe76566daa4802539a). The training profile includes the response probes and correction clips as well as the demonstrations. The HDF5 files alone are insufficient to reproduce all stages.
 
-Allow about 97.2 GB for the training files, 7.8 GB for the rebuilt cache, and additional space for environments and checkpoints. The download script checks each file against [the SHA-256 manifest](deploy/files.json). Run it again to resume. The HDF5 index has relative links to the episode files, so keep the directory layout intact.
+Allow about 97.2 GB for the training files, 7.8 GB for the rebuilt cache, and additional space for environments and checkpoints. Budget at least 125 GB of free space for a full run. The download script checks each file against [the SHA-256 manifest](deploy/files.json). Run it again to resume. The HDF5 index has relative links to the episode files, so keep the directory layout intact.
 
 ```bash
 export CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -91,11 +128,11 @@ $P scripts/train_response_world.py --data outputs/fold_response_v1/world_branche
 $P scripts/train_fold_response_100k.py
 ```
 
-The response results are in `$FOLD_RUN_DIR/world/best.json`. The shared policy saves `policy/latest.pt`, selected checkpoints and `policy/best.json`. To resume interrupted policy training, keep the same run directory and run `.venv-learn/bin/python scripts/train_fold_response_100k.py --resume`.
+Successful preprocessing reports 69 episodes across 23 designs. The response results are in `$FOLD_RUN_DIR/world/best.json`. The shared policy saves `policy/latest.pt`, selected checkpoints and `policy/best.json`. To resume interrupted policy training, keep the same run directory and run `.venv-learn/bin/python scripts/train_fold_response_100k.py --resume`.
 
 ### Compare checkpoints
 
-After training, keep `FOLD_RUN_DIR` set to evaluate your run. To compare the released 14k, 25k and 90k checkpoints on the same evaluation cases, use the following commands.
+To evaluate **your own completed 100k run**, keep `FOLD_RUN_DIR` set to your training directory and run the last line below. To evaluate **the released checkpoints**, run the entire block.
 
 ```bash
 unset FOLD_RUN_DIR
@@ -104,6 +141,10 @@ $P scripts/download_release.py --profile comparison
 $P scripts/compare_fold_response_100k.py --gpus 0 --steps 14000 25000 90000 --works yacht heart
 ```
 
-Omit `--works` for the 13-design comparison. Completed cases are reused. Choose a fresh run directory for independent training. Use `--profile all` to download all five policy checkpoints, training data and scene assets. The 4k checkpoint was selected by the offline composite score, the 14k checkpoint by the correction-stage score, and the 90k checkpoint by wrist error. These selections do not rank physical task success.
+Omit `--works` for the 13-design comparison. The evaluator skips cases with an existing result, including failed attempts. To rerun a case, move its entire case directory outside the comparison folder first. Choose a fresh run directory for independent training. Use `--profile all` to download all five policy checkpoints, training data and scene assets. The 4k checkpoint was selected by the offline composite score, the 14k checkpoint by the correction-stage score, and the 90k checkpoint by wrist error. These selections do not rank physical task success.
 
-**Attribution.** Tutorial geometry was adapted from [mayaweiz/PurelandFold](https://huggingface.co/datasets/mayaweiz/PurelandFold) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The scene bundle includes Sharpa's hand model notices. The vendored Diffusion Policy components retain their [MIT license](third_party/diffusion_policy/LICENSE). We use [libuipc](https://github.com/spiriMirror/libuipc) for the physical demonstrations and [Newton](https://github.com/newton-physics/newton) for rendering.
+---
+
+**Acknowledgments**
+
+Tutorial geometry was adapted from [mayaweiz/PurelandFold](https://huggingface.co/datasets/mayaweiz/PurelandFold) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The scene bundle includes Sharpa's hand model notices. The vendored Diffusion Policy components retain their [MIT license](third_party/diffusion_policy/LICENSE). We use [libuipc](https://github.com/spiriMirror/libuipc) for the physical demonstrations and [Newton](https://github.com/newton-physics/newton) for rendering. Badges by [Shields.io](https://shields.io/).
