@@ -1,0 +1,561 @@
+{
+  "bundles/scenes.tar.gz": {
+    "size": 5312072,
+    "sha256": "20e0702fb8ab834eb39df50f1150ce404e07fbc59ebf0c701e6421cb12304e94",
+    "profiles": [
+      "demo",
+      "comparison",
+      "train"
+    ]
+  },
+  "outputs/fold_response_100k/policy/step_0025000.pt": {
+    "size": 228967666,
+    "sha256": "eca6d18c7dda6ce412104cd37a4e42c3c2bd5b37259117419d7bed74059e3583",
+    "profiles": [
+      "demo",
+      "comparison"
+    ]
+  },
+  "outputs/fold_response_100k/policy/step_0014000.pt": {
+    "size": 228967666,
+    "sha256": "da60e34913d46849641e294300a17eb12a7867e734caed9d897c0817106270b5",
+    "profiles": [
+      "comparison"
+    ]
+  },
+  "outputs/fold_response_100k/policy/step_0090000.pt": {
+    "size": 228967666,
+    "sha256": "4ba1121b9239fadbab290eae6cb1c5625df9e4db1b0e2df9b3b463e3c038095c",
+    "profiles": [
+      "comparison"
+    ]
+  },
+  "outputs/fold_response_100k/policy/step_0004000.pt": {
+    "size": 228966834,
+    "sha256": "818cb3b7020a0872c0b3b4015935826d5b87af289e31cfb6937e275d04317117",
+    "profiles": []
+  },
+  "outputs/fold_response_100k/policy/step_0100000.pt": {
+    "size": 228967666,
+    "sha256": "0648c44b132b035b73a67001c646a652d17d1d04926ada52f1485364402bfbd6",
+    "profiles": []
+  },
+  "bundles/training.tar.gz": {
+    "size": 42467121,
+    "sha256": "64349b473d3bbfdbdf1f0ac5de9f60323774aa2de0dae44b2f6eb927371ff42c",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/fold_response_v1/world_branches/contract.json": {
+    "size": 514,
+    "sha256": "bae58f7b87aba93622c8f70d68a24180947e68bb8fa26a14368561cfae8d6eed",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_0.hdf5": {
+    "size": 719994453,
+    "sha256": "d909f658e9bf993f41efea0947cd71fe0e14942580f79a210e8cd3d505cffafd",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_1.hdf5": {
+    "size": 674456472,
+    "sha256": "86d292986586e544ce9869b975490a30f70b453628830ef79db38f90f251c2f9",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_10.hdf5": {
+    "size": 1099778187,
+    "sha256": "81d54947d0ccf14b5683fff273864b2368ddb48c197e3f8962930955ff1407e6",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_11.hdf5": {
+    "size": 1101578765,
+    "sha256": "a5c405bacd9e2eacaa69ce2b241ae0732b079399eab921ef658ab166ed3a04af",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_12.hdf5": {
+    "size": 1534265272,
+    "sha256": "c38f20ad4aff2c261d0a1c993423e4de8e7b38ec474a51e11b72c46889d8e4ea",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_13.hdf5": {
+    "size": 1539054800,
+    "sha256": "89b88f64ff3440ce923fe88c1229a1c8a456c9c64af7285fa70f117e8fc1b295",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_14.hdf5": {
+    "size": 1537484018,
+    "sha256": "44287a0ed013b7e17a7f54c9e1e0da76f51fa6014740e339ccd424c1cc9b9ee4",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_15.hdf5": {
+    "size": 1456226894,
+    "sha256": "bf55d2e8f1e38b093fde259d82710f478a1af905b566f72c108a5e59e5051c43",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_16.hdf5": {
+    "size": 1460134274,
+    "sha256": "0bb2a7a4a8166700d9c62555746211d6ab7349d1fc5938b0f6ccac07f58e6ca2",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_17.hdf5": {
+    "size": 1458231422,
+    "sha256": "9316e775fefb1e95ebd86dc7e4a77e53a521325e1fa63c5f8711724193a9c8e1",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_18.hdf5": {
+    "size": 894783510,
+    "sha256": "56b545d851eb0eadb4ed45cc66557e38396f3f987d28e614d33fdd65867ac20a",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_19.hdf5": {
+    "size": 895152050,
+    "sha256": "937a2fff84edea4a3af44b66ead5720cd22c86076ceacc376e0c54119c3dc36e",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_2.hdf5": {
+    "size": 733431305,
+    "sha256": "d3cd1a7147d5f721679ecf013653e7eb61bfed1bd4c49c6dfcea8cf6df26fa31",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_20.hdf5": {
+    "size": 892773516,
+    "sha256": "7810294833622d178ca88ac7a52dcc458fa9d510460cd81c86cc6974723b789f",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_21.hdf5": {
+    "size": 1435598868,
+    "sha256": "87f0dbc54ca34eea04ac06d95427374090f2fd52beb7f875b8cf224944d12db0",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_22.hdf5": {
+    "size": 1435741838,
+    "sha256": "15fcccdcd89f0de42bb3ee607daf251cc055716a9568a6fc1915a3c85b009431",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_23.hdf5": {
+    "size": 1433791509,
+    "sha256": "35f3782448c32af97c87ce4b44bb1bbcdff2acd50f9a3cbcf80f0856e7eb6fef",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_24.hdf5": {
+    "size": 1852808211,
+    "sha256": "deb8a8da02916d5589ff90ba9914d27519ad5fa9069611b2c852e3b6156a2749",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_25.hdf5": {
+    "size": 1858021804,
+    "sha256": "27e20dabf28b3d0c2344688e424c9bfc88c1e32f45cd5fd76e662264c25ce158",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_26.hdf5": {
+    "size": 1854611162,
+    "sha256": "df9c8182359c5b5bcf86dc61852cdf0ae54c8e539f101defc3caf19562de6ccb",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_27.hdf5": {
+    "size": 1393841038,
+    "sha256": "209ac902b74d4bb9cb351d0e9efa7f52cc36a75ee2e06501789c5fdb89328878",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_28.hdf5": {
+    "size": 1393723955,
+    "sha256": "e8ef366378d668af00c5e20871cb3de98d365f07d46cb0479b64ec354a54801e",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_29.hdf5": {
+    "size": 1393950818,
+    "sha256": "de0defdeb59c4acba5aae054acf32881a44a45789d8e98d29142c5b66eedec01",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_3.hdf5": {
+    "size": 692026881,
+    "sha256": "5b3cd266f13f2064fe943d65f8e9d9f8728d46e4743cb767cc3d33be37163c46",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_30.hdf5": {
+    "size": 1830644865,
+    "sha256": "768953ade7a4952167be647b968672805769c1cc375232d119c09f7e1269591f",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_31.hdf5": {
+    "size": 1834014220,
+    "sha256": "13d2b22f6c6db967700e70f52ca306a228d58607494d2cab0deb31f3e07083c2",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_32.hdf5": {
+    "size": 1832309180,
+    "sha256": "514d914ac42c41f19611a443db9411b5ab39d10ff84994fbd306c60d9f5afdb0",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_33.hdf5": {
+    "size": 2071174574,
+    "sha256": "68ffac6d44c731e46bf9f60b6329e8674405f99f6827d4af47ddbdb422966cac",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_34.hdf5": {
+    "size": 2074718400,
+    "sha256": "93016004540649f65f0f6d0811ff3a8b68b63f8dc9b0a3b5a0832dd148fc5ab7",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_35.hdf5": {
+    "size": 2073537380,
+    "sha256": "e7fc5032fe64a2d3a7ed30bf5b2456626ace9cded07fce0caaadd0dc5e2b323e",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_36.hdf5": {
+    "size": 1337571750,
+    "sha256": "39be1c20d479d04875e229491f76fbcdd9b8f409ce00c8a5cb6d280275cf73b9",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_37.hdf5": {
+    "size": 1341471751,
+    "sha256": "34c20c86bd704609a2c5a828923d7582ddf95197d470a8152caf745501d1dd07",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_38.hdf5": {
+    "size": 1339354440,
+    "sha256": "2802b03d0317c086ffd1a0e0cac18ba20662ede5cd6ce66e5de0d392c705f7a1",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_39.hdf5": {
+    "size": 639287532,
+    "sha256": "b9b20c077cd3128615e457d0e22d088f22357843eb3df7ba2ad4f55624ae04b8",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_4.hdf5": {
+    "size": 1261615535,
+    "sha256": "c7aadd52b81103a1e089afe03d1a63036c90bfd1583366aec6b5d8de23168ad9",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_40.hdf5": {
+    "size": 642736506,
+    "sha256": "c3c2e793d8b969fd02d70e5c44e2c9a940c524d77cfcc5a3cee4cde9c741d51a",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_41.hdf5": {
+    "size": 640751924,
+    "sha256": "0b207e9f906ec974cccc827da3b34d3efd9b434f2f56a1a5d0dd3c2d3a75638d",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_42.hdf5": {
+    "size": 2910254552,
+    "sha256": "5d5c9a2ec76a837aced0aeb9430fad949de937f1a14ab7c776c7ae9d99d49b61",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_43.hdf5": {
+    "size": 2913664700,
+    "sha256": "f08a916b87790956c457fb7d6f82d423451d66d14b1239862a645bf1dafab3b1",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_44.hdf5": {
+    "size": 2911979494,
+    "sha256": "f94a8340e64548c3498f8ac58a85591376b902c1ca2ab6fcfc13d3f2d018b265",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_45.hdf5": {
+    "size": 1201748142,
+    "sha256": "a8f0bcd40f73320ce909c019cf5cd0bf5b6895e7b2ba3b2eed051357b1d53981",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_46.hdf5": {
+    "size": 1205967105,
+    "sha256": "d1e520289af4e64c090eed2a382a3372a4ac64ba5e602bbc67532cd4556e9fb1",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_47.hdf5": {
+    "size": 1203825806,
+    "sha256": "51998f21a5cdf12ab42d1d245908b9d0ac5a63f9b61bf98a7df31b80982c1a9c",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_48.hdf5": {
+    "size": 1677470957,
+    "sha256": "34d83ad7d54d65601d9295a2de7c34b0b277328ddf6c92d3d7e689e0e372770e",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_49.hdf5": {
+    "size": 1681362670,
+    "sha256": "1afcdb946ffa606664bd916914477e4e9bf9fe5e1e03e2f7d94bb9cf960966aa",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_5.hdf5": {
+    "size": 656022618,
+    "sha256": "cd1d81fa9dd83f66f9c5ce8fd5e4e779af16af363867df5831d6b290aca8b57d",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_50.hdf5": {
+    "size": 1679483658,
+    "sha256": "4c086874afbb38e178df94d17b0753735ec26bd97a330f1bac0ac4e92dc91e11",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_51.hdf5": {
+    "size": 1445237497,
+    "sha256": "d4f5ba2315f334d76872fcce09f9c9ed277b3110788ebd4935876d743cfb559b",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_52.hdf5": {
+    "size": 2022707099,
+    "sha256": "57cb14f2b1b0489264c2772e82f06d3bdb463e09ed8278a009fce81baa2be956",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_53.hdf5": {
+    "size": 1668929249,
+    "sha256": "f7f46767f19f9f11c957ffb0f81aad4c70358e7aa25c27e22cbf54417250fd2a",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_54.hdf5": {
+    "size": 1449367363,
+    "sha256": "52bb05327dc0e5fecb71ed018396ddc65aebaed58b927af26e37abe4e640e699",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_55.hdf5": {
+    "size": 2026576159,
+    "sha256": "e2e2824bb9d539f4b5823dc784da625b4dc3dcec0eb855c8dd36277ddcb86970",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_56.hdf5": {
+    "size": 1673020751,
+    "sha256": "ca8f14e35c0703b7fd1277dc948d5f04f22e798cdfad549a6c02a809885813e1",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_57.hdf5": {
+    "size": 1449048717,
+    "sha256": "9713dfc7c47f2977ec3f430dd4f1745dc6b9fe48d0c7762ffae9d84522b604b1",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_58.hdf5": {
+    "size": 2024549219,
+    "sha256": "5413599d553ad3c428176ab265e0681905287b66911e700712f917056451d06e",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_59.hdf5": {
+    "size": 1671176832,
+    "sha256": "faeeea88d2c33858fb880ede4114dbb4f3d75107e0003efb2ba0377b5b6f99ba",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_6.hdf5": {
+    "size": 1464310937,
+    "sha256": "74cac5f152fb9d773978000468b35aebceed543496462ba25ada96c79917e013",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_60.hdf5": {
+    "size": 1497890865,
+    "sha256": "d94172d0293d6e3f370f80ce15a470bf2b82a5b6d1576c963cf2d903a2de1d25",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_61.hdf5": {
+    "size": 638769469,
+    "sha256": "3b93bed1919c37232f49e77c301913947aa5852e5bc1a762adaef3942d5d4347",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_62.hdf5": {
+    "size": 664468390,
+    "sha256": "ddd73e24eb56f8d1753cf523397db6a6e741c3b3bc9ebdc50b2fd235e96afef9",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_63.hdf5": {
+    "size": 1501962580,
+    "sha256": "926378c137b40750016985cbb945569388abae89196bfcc350491be5bf1e0fd1",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_64.hdf5": {
+    "size": 642355341,
+    "sha256": "c31b780c709554cb38f72a57a56654649d67b8b9cff57352fed7663f7a4a556a",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_65.hdf5": {
+    "size": 666601096,
+    "sha256": "398c3b2e17f5ad4cd93af4d5c04ded0e02271a2a639811ea121731d73ae5fec1",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_66.hdf5": {
+    "size": 1500075212,
+    "sha256": "e55bc11d089bcf6c1c9b4213929b3042a308fa2dd50d3710c907ff39f64495d0",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_67.hdf5": {
+    "size": 641314300,
+    "sha256": "ee146d99f43874debc25c088520e08e03dc25a5df4e29ad8a3f55bc8be22453f",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_68.hdf5": {
+    "size": 665337490,
+    "sha256": "f5277dcf4e93dd0f7b8f299965486b90fbcf9e96ad907e4c89fbb371a91ea98b",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_7.hdf5": {
+    "size": 1489705382,
+    "sha256": "4db237f47b3984b04b0e963bbfaf7e670b6328860cb2adeb6dcb6dafcd02191e",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_8.hdf5": {
+    "size": 1525618164,
+    "sha256": "28dd77f4737ee1e727c407095655b10eefcc2325e352692bcd2f9d4bbd85a724",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/episodes/demo_9.hdf5": {
+    "size": 1083901646,
+    "sha256": "b3a1a19a4c403919441d89e57e21eefb64c4188518603b13190c3229da919172",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/manifest.json": {
+    "size": 47485,
+    "sha256": "d598b463b772280e6b81976106e017f120447550ea4e0a45769818ecd9692703",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/readiness.json": {
+    "size": 64,
+    "sha256": "daac2677b4dcd120d362e23dd730b044170a8111e82df1751e31e826e0523502",
+    "profiles": [
+      "train"
+    ]
+  },
+  "outputs/datasets/pureland27_qualified69_v2/demonstrations.hdf5": {
+    "size": 22312,
+    "sha256": "0e5d63d5b66aa4c2be6de01d018fe3a4a63c25ea99e71b386234ac3f49d18f14",
+    "profiles": [
+      "train"
+    ]
+  }
+}

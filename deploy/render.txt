@@ -1,0 +1,8 @@
+newton @ https://github.com/newton-physics/newton/archive/c8ec0750b0f76fdf4e992125bddcc0dff314cafb.zip
+warp-lang==1.17.0
+pyglet==2.1.19
+imgui-bundle==1.93.0
+pillow==13.0.0
+numpy==2.4.6
+scipy==1.17.1
+trimesh==5.2.1

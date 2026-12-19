@@ -1,0 +1,57 @@
+{
+  "version": "train_only_common_pinch_calibration_v1",
+  "dataset_sha256": "bb80fa76bed4124165ba3c56d55613df6e4740aac284f3a7045360366608d603",
+  "source_split": "train",
+  "train_works": [
+    "bird",
+    "car",
+    "cat",
+    "cat_face",
+    "dog",
+    "fox_head",
+    "gift_card_holder",
+    "girl",
+    "horse_head",
+    "ladybug",
+    "paper_bird",
+    "pig",
+    "rabbit_head_v1",
+    "rabbit_head_v2",
+    "santa_hat",
+    "shield",
+    "sloth",
+    "snake",
+    "sunflower",
+    "tulip",
+    "tulip_stem",
+    "walrus",
+    "yacht"
+  ],
+  "joint_indices": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "closed_joint_radians": {
+    "left": [
+      1.846455454826355,
+      0.25514471530914307,
+      -0.49058476090431213,
+      0.01986074633896351,
+      1.3364337682724,
+      0.24101607501506805
+    ],
+    "right": [
+      1.8464347124099731,
+      0.25517407059669495,
+      -0.49062055349349976,
+      0.013831314630806446,
+      1.336435079574585,
+      0.24099841713905334
+    ]
+  },
+  "scope": "One common thumb/index pinch pose per hand, aggregated over all training works. No work-specific or held-out trajectories; other fingers remain policy controlled."
+}

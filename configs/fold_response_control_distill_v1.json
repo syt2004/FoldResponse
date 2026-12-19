@@ -1,0 +1,307 @@
+{
+  "dataset": "outputs/datasets/pureland27_qualified69_v2",
+  "cache": "outputs/datasets/pureland27_dp_cache_v1",
+  "seed": 20261215,
+  "control_stride": 20,
+  "observation_steps": 5,
+  "prediction_steps": 64,
+  "execute_steps": 4,
+  "encoder_width": 64,
+  "condition_width": 256,
+  "unet_dims": [
+    128,
+    256,
+    512
+  ],
+  "diffusion_train_steps": 100,
+  "diffusion_inference_steps": 16,
+  "batch_size": 256,
+  "preload_gpu": true,
+  "learning_rate": 4e-05,
+  "weight_decay": 1e-06,
+  "ema_decay": 0.999,
+  "completion_weight": 0.01,
+  "validation_every": 1000,
+  "checkpoint_every": 1000,
+  "evaluation_every": 0,
+  "development_works": [
+    "heart",
+    "cup"
+  ],
+  "final_test_works": [
+    "rocket",
+    "penguin"
+  ],
+  "evaluation_seed": 381940,
+  "evaluation_train_works": 5,
+  "perturbation": {
+    "hand_translation_m": 0.005,
+    "hand_yaw_degrees": 3.0
+  },
+  "success_review": "Complete recognizable work, grasp/release/open palm, no severe deformation or obvious paper/floor penetration. Numerical metrics are diagnostic; videos require review.",
+  "training_scope": "All 23 train works in one state-and-goal-conditioned policy; no task id, teacher time or reference robot actions at inference",
+  "cpu_threads": 1,
+  "optimizer_fused": true,
+  "ema_foreach": true,
+  "action_representation": "absolute",
+  "deployment_limits": {
+    "wrist_m_s": 0.15,
+    "rotation_rad_s": 0.8,
+    "joint_rad_s": 1.0,
+    "smoothing_seconds": 0.05
+  },
+  "evaluation_schedule": "Offline diagnostics during training; no physical workers. Every10000 updates initially; adjust cadence after observed throughput/trends. Plateau requires supervised diagnosis and intervention, NEVER task acceptance. Final all-task physical criteria remain required.",
+  "condition_constant_actions": true,
+  "start_sampling_probability": 0.15,
+  "free_hand_translation_jitter_m": 0.003,
+  "free_hand_translation_jitter_probability": 0.5,
+  "inference_samples": 4,
+  "training_augmentation_scope": "Training-only paper measurement uncertainty: coherent multiscale material-coordinate field,1.5..3cm maximum point bias,p0.5 on continuously captured histories. Same bias across history, no action/state/velocity/goal/capture labels changed. Explicit sensor regularization, NOT extra physical rollouts. Other existing augmentations unchanged. Captured paper velocity sensor regularization is now separate:25%zero measurement,50%bounded1.5..3cm/s coherent multiscale bias,25%clean. It never changes position or action/next-state labels. Exact passive local-origin coordinate augmentation,5cm/p0.5, with matching future labels. This changes representation only; it is not a physical perturbed demonstration.",
+  "prediction_type": "sample",
+  "action_loss_first_weight": 4.0,
+  "action_loss_translation_weight": 4.0,
+  "hand_paper_friction_override": 0.0,
+  "physics_scope": "Declared assisted-simulation simplification: zero tangential hand-paper friction; native normal contacts verified enabled. Existing pinch attachment and paper/hand/floor mechanics remain. Source physical demonstrations are unchanged.",
+  "handoff_contract": {
+    "open_palm_degrees": 5.0,
+    "stable_seconds": 0.25,
+    "wrist_motion": {
+      "window_seconds": 0.5,
+      "translation_m_s": 0.03,
+      "rotation_rad_s": 0.3
+    }
+  },
+  "contact_correction": {
+    "calibration": "configs/grasp/shared_policy_pinch_calibration_v1.json",
+    "radius_m": 0.06,
+    "speed_m_s": 0.04,
+    "pose_tolerance_degrees": 8.0,
+    "decode_near_closed_pinch": true,
+    "settle_seconds": 1.0,
+    "stalled_reach": {
+      "version": "observed_closed_hand_stall_v2",
+      "radius_m": 0.15,
+      "stable_seconds": 1.0,
+      "maximum_displacement_m": 0.02
+    },
+    "folded_wrist_hold_m": 0.015,
+    "flip_capture_sync": {
+      "version": "observed_single_capture_flip_wait_v1",
+      "radius_m": 0.22,
+      "maximum_seconds": 8.0
+    }
+  },
+  "execution_method": "One all23 shared H64 Diffusion Policy with common contact/clearance/crease-twist and captured rigid-flip projection; learned grasp/release/opening and guarded learned chunks. No robot reference actions or scripted finger opening.",
+  "panel_capture_stable_seconds": 0.1,
+  "capture_observation": "assisted_attachment",
+  "fold_assistance_profile": "goal_reference_hinge_v1",
+  "open_hand_clearance": {
+    "clearance_m": 0.008,
+    "speed_m_s": 0.04
+  },
+  "stationary_free_hand_translation_jitter_m": 0.1,
+  "stationary_free_hand_rotation_jitter_degrees": 10.0,
+  "ignore_paper_crease_history": true,
+  "held_wrist_hinge_projection": {
+    "version": "observed_crease_twist_v2"
+  },
+  "adaptive_release_execution": {
+    "max_execute_steps": 64,
+    "minimum_opening_degrees": 15,
+    "goal_tolerance_m": 0.06,
+    "paper_speed_m_s": 0.02,
+    "stable_seconds": 0.5,
+    "opening_evidence": "per_joint",
+    "turn_guard": {
+      "version": "observed_remaining_fold_turn_v1",
+      "maximum_remaining_turn_fraction": 0.5,
+      "maximum_angle_degrees": 90.0
+    }
+  },
+  "hand_paper_normal_resistance_override": 10000000.0,
+  "open_hand_separation": {
+    "version": "measured_open_hand_mesh_v1",
+    "clearance_m": 0.02,
+    "activation_band_m": 0.01,
+    "separation_speed_m_s": 0.04
+  },
+  "hand_proxy_affine_acceptance_limit": 0.05,
+  "transition_sampling_probability": 0.3,
+  "held_hand_observation_jitter": {
+    "version": "captured_proprioception_v1",
+    "translation_m": 0.03,
+    "rotation_degrees": 3.0,
+    "probability": 0.5,
+    "velocity_dropout_probability": 0.25,
+    "joint_position_degrees": 2.0
+  },
+  "adaptive_held_execution": {
+    "max_execute_steps": 32,
+    "maximum_joint_change_degrees": 8
+  },
+  "adaptive_free_execution": {
+    "max_execute_steps": 32,
+    "open_palm_degrees": 5
+  },
+  "bimanual_fold_assistance": {
+    "version": "observed_bimanual_hinge_v1"
+  },
+  "minimum_training_seconds_when_beneficial": 1200,
+  "flip_wrist_projection": {
+    "version": "captured_two_wrist_rigid_twist_v1"
+  },
+  "flip_chunk_execution": {
+    "version": "captured_rigid_flip_v1"
+  },
+  "offline_convergence": {
+    "version": "training_first_20261209_v1",
+    "relative_improvement": 0.005,
+    "patience_reviews": 3,
+    "factor": 0.3,
+    "minimum_learning_rate": 1e-06,
+    "minimum_training_seconds": 1200,
+    "monitor_high_noise": true
+  },
+  "completion_encoder_gradient_scale": 0.1,
+  "conditioning_dropout_probability": 0.1,
+  "wrist_anchor_residual": true,
+  "action_loss_first_steps": 4,
+  "action_loss_opening_weight": 4.0,
+  "training_high_noise_probability": 0.25,
+  "training_high_noise_min_timestep": 90,
+  "onset_sampling_probability": 0.15,
+  "action_loss_hand_motion_weight": 4.0,
+  "observation_offsets": [
+    -20,
+    -10,
+    -2,
+    -1,
+    0
+  ],
+  "held_paper_observation_jitter": {
+    "version": "captured_multiscale_material_bias_v2",
+    "radius_m": 0.03,
+    "probability": 0.5,
+    "minimum_radius_fraction": 0.5,
+    "frequencies": [
+      1,
+      2,
+      4
+    ]
+  },
+  "goal_progress_conditioning": {
+    "version": "fixed_panel_progress_v1",
+    "position_scale_m": 0.05,
+    "velocity_scale_m_s": 0.05,
+    "hidden_width": 64
+  },
+  "finger_onset_definition": "per_joint_absolute_command_motion_v2",
+  "held_paper_velocity_jitter": {
+    "version": "captured_paper_velocity_v1",
+    "radius_m_s": 0.03,
+    "noise_probability": 0.5,
+    "dropout_probability": 0.25
+  },
+  "training_action_loss_first_weight": 4.0,
+  "offline_joint_onset_review": true,
+  "goal_origin_translation": {
+    "version": "passive_goal_origin_translation_v1",
+    "radius_m": 0.05,
+    "probability": 0.5
+  },
+  "command_motion_conditioning": {
+    "version": "causal_command_secants_v1",
+    "hidden_width": 64,
+    "control_period_s": 0.1,
+    "translation_scale_m_s": 0.15,
+    "rotation_matrix_scale_s": 1.0,
+    "joint_scale_rad_s": 1.0
+  },
+  "training_held_hand_observation_jitter": {
+    "version": "captured_sensors_known_commands_v2",
+    "translation_m": 0.03,
+    "rotation_degrees": 3.0,
+    "probability": 0.5,
+    "velocity_dropout_probability": 0.25,
+    "joint_position_degrees": 2.0
+  },
+  "training_free_approach_translation": {
+    "version": "smooth_free_approach_targets_v1",
+    "maximum_translation_m": 0.1,
+    "probability": 0.5,
+    "minimum_open_ticks": 20
+  },
+  "training_history_context_reset": {
+    "version": "causal_recent_context_reset_v1",
+    "probability": 0.15,
+    "keep_recent": 3
+  },
+  "command_timing": {
+    "version": "bounded_bimanual_waypoint_time_v1",
+    "maximum_waypoint_seconds": 3.0
+  },
+  "paper_drag_mode_override": "unheld_release_step",
+  "release_finger_tracking": {
+    "version": "observed_release_finger_tracking_v2",
+    "maximum_lead_degrees": 3.0,
+    "minimum_opening_rad_s": 0.02
+  },
+  "grip_release_strength_continuity": "preserve_grip_multiplier_through_fade_v1",
+  "release_contact_finger_pause": {
+    "version": "released_contact_finger_pause_v1",
+    "minimum_wrist_speed_m_s": 0.001
+  },
+  "terminal_fold_feedback": {
+    "version": "measured_terminal_fold_budget_v5",
+    "maximum_moving_error_m": 0.15,
+    "maximum_fixed_error_m": 0.03,
+    "maximum_rigid_residual_m": 0.02,
+    "maximum_angle_degrees": 54.0,
+    "minimum_axis_alignment": 0.95,
+    "minimum_moving_error_m": 0.0,
+    "gain_s_inverse": 0.5,
+    "maximum_correction_rad_s": 0.15,
+    "hold_error_m": 0.015,
+    "release_error_m": 0.02,
+    "maximum_release_delay_seconds": 12.0,
+    "maximum_remaining_turn_fraction": 0.3
+  },
+  "simulation_mode": "kinematic_assisted_demo_v1",
+  "demo_scope": "User-approved simplified policy-driven visual completion, with geometric pinches and wrist-driven goal tracking. No full contact dynamics claim.",
+  "demo_dt": 0.02,
+  "demo_handoff_geometry_tolerance_m": 0.085,
+  "demo_intermediate_unfold_geometry_tolerance_m": 0.1,
+  "tf32": true,
+  "bf16_unet": true,
+  "cuda_training_graph": true,
+  "cuda_augmentation_graph": true,
+  "offline_intervention": "Continue from the frozen imitation endpoint with verified short recovery targets.",
+  "response_distillation": {
+    "data": "outputs/fold_response_v1/combined/corrections.npz",
+    "sha256": "e2ae4bee3ba27df545df34d58d3e19a5af80c7bc1a07d575d081d01b0acd2076",
+    "train_works": [
+      "bird",
+      "car",
+      "cat",
+      "dog",
+      "fox_head",
+      "gift_card_holder",
+      "girl",
+      "horse_head",
+      "ladybug",
+      "pig",
+      "rabbit_head_v1",
+      "rabbit_head_v2",
+      "santa_hat",
+      "snake",
+      "sunflower",
+      "tulip",
+      "tulip_stem",
+      "walrus",
+      "yacht"
+    ],
+    "interval": 4,
+    "batch_size": 32,
+    "weight": 0.08
+  }
+}
