@@ -80,7 +80,7 @@ The first policy stage starts from scratch with the pretrained response encoder.
 
 ### Install
 
-On Ubuntu, install the system tools if needed. If [uv](https://docs.astral.sh/uv/) is already on your PATH, skip the three lines that create and activate the installer environment.
+For a private checkout, authenticate Git with a GitHub account that has repository access before cloning. On Ubuntu, install the system tools if needed. If [uv](https://docs.astral.sh/uv/) is already on your PATH, skip the three lines that create and activate the installer environment.
 
 ```bash
 sudo apt-get update
@@ -96,9 +96,15 @@ bash deploy/install.sh
 
 The installer creates `.venv-learn` for training and policy execution and `.venv` for Newton rendering. For training alone use `bash deploy/install.sh train`. A local build of the original data collection simulator is unnecessary.
 
+If the dataset is private, sign in once with a Hugging Face account that has read access before using any download profile.
+
+```bash
+.venv-learn/bin/hf auth login
+```
+
 ### Run a closed-loop demo
 
-Run these commands from the repository root. The demo needs neither a Hugging Face login nor the training dataset.
+Run these commands from the repository root. The demo uses the released checkpoint and scenes, so you can skip the training dataset.
 
 ```bash
 unset FOLD_RUN_DIR
