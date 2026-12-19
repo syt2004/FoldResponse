@@ -60,8 +60,10 @@ def local_obs(obs):
     return np.concatenate([values[k] for k in sorted(values)]).astype(np.float32)
 
 
-def fast_environment(meta, rest, faces, initial_paper, initial_targets, cfg):
+def fast_environment(meta, rest, faces, initial_paper, initial_targets, cfg, *, kinematics=None):
     # Only state consumed by KinematicDemoEnv.step. Never construct fake native slots.
+    if kinematics is None:
+        kinematics = hands()
     e = object.__new__(KinematicDemoEnv)
     dt = cfg['demo_dt']
     e.args = SimpleNamespace(dt=dt, assist_material_selection='material_selection' in meta['grasp_assist'])
@@ -71,11 +73,11 @@ def fast_environment(meta, rest, faces, initial_paper, initial_targets, cfg):
     e.last_hand_contacts = {'left':0,'right':0}
     e.action_scale = np.asarray(meta['action_scale'])
     e.workspace_bounds = None if meta['workspace_bounds'] is None else np.asarray(meta['workspace_bounds'])
-    e.hands = [(s,None,None,None,k.lower,k.upper) for s,k in hands().items()]
+    e.hands = [(s,None,None,None,k.lower,k.upper) for s,k in kinematics.items()]
     e.hand_floor_vertices = {s:[k.data[f'body{i}_vertices'] for i in range(len(k.rest))]
-                             for s,k in hands().items()}
+                             for s,k in kinematics.items()}
     profile = deepcopy(meta['grasp_assist'])
-    e.grasp_assist = GraspAssist(hands(), frame=profile['attachment_frame'])
+    e.grasp_assist = GraspAssist(kinematics, frame=profile['attachment_frame'])
     e.grasp_assist.config = profile
     for key in ('release_observation','capture_alignment'):
         if cfg.get('grasp_'+key):
@@ -86,7 +88,7 @@ def fast_environment(meta, rest, faces, initial_paper, initial_targets, cfg):
     x = np.asarray(initial_targets,dtype=float).reshape(2,38)
     e.history = {0:{s:(a[:16].reshape(4,4).copy(),a[16:].copy()) for s,a in zip(SIDES,x)}}
     e.last_obs = dict(paper_positions=initial_paper.copy(),paper_velocity=np.zeros_like(initial_paper),
-        hand_transforms=np.array([k.fk(a[16:],a[:16].reshape(4,4)) for a,k in zip(x,hands().values())]),
+        hand_transforms=np.array([k.fk(a[16:],a[:16].reshape(4,4)) for a,k in zip(x,kinematics.values())]),
         joint_positions=x[:,16:].copy(),joint_velocity=np.zeros((2,22)),targets=x.flatten(),
         grasp_assist=e.grasp_assist.features(),support_assist=e.support_assist.features(),
         constraint_release_weights=e.constraint_release.weights.copy(),
